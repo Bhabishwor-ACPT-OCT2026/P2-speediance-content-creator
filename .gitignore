@@ -10,6 +10,8 @@ __pycache__/
 .venv
 .venv/
 venv/
+.venv-1
+.venv-1/
 env/
 __pycache__/
 .py[cod]
