@@ -22,7 +22,6 @@ $py.class
 .ipynb_checkpoints/
 
  Generated model outputs
-outputs/
 .log
 
  Local datasets
