@@ -1,0 +1,28 @@
+{
+  "project_name": "Speediance AI Content Creator (Educational Prototype)",
+  "environment": {
+    "ide": "Visual Studio Code",
+    "python_version": "3.11+",
+    "virtual_env": ".venv-1",
+    "secret_management": ".env (excluded via .gitignore)"
+  },
+  "coding_conventions": [
+    "Keep modular logic separated under src/ (document_processor.py, knowledge_base.py, llm_integration.py, prompt_templates.py, content_pipeline.py, main.py).",
+    "Use explicit type hints, UTF-8 file encoding, and pathlib.Path for cross-platform file operations.",
+    "Wrap external OpenAI API calls in try/except blocks handling missing keys, rate limits, and network timeouts."
+  ],
+  "brand_and_safety_guardrails": [
+    "Always include an educational prototype / non-affiliation disclaimer; never claim official Speediance endorsement.",
+    "Enforce no-medical-claims and no-guaranteed-outcomes rules from knowledge_base/primary/content_rules.md.",
+    "Reject generic 'AI-Slop' clichés (e.g., 'game-changer', 'unlock your potential', 'no excuses')."
+  ],
+  "forbidden_actions": [
+    "Never read, print, hardcode, stage, or commit .env or live API keys.",
+    "Never stage or commit virtual environment directories (.venv, .venv-1) or raw scratch artifacts.",
+    "Do not auto-approve destructive shell commands or overwrite approved outputs without human confirmation."
+  ],
+  "human_in_the_loop_policy": {
+    "code_review": "Manually inspect all AI-generated Python modules, imports, and error handlers before committing.",
+    "content_review": "Require explicit CLI user approval ([A]pprove & Save or [R]evise) before writing generated Markdown to outputs/."
+  }
+}
