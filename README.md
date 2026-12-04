@@ -1,4 +1,4 @@
-# Speediance AI Content Creator (MVP)
+# Speediance AI Content Creator
 A simple Python command-line tool that writes brand-aligned fitness content—**Social Posts**, **Customer Emails**, and **Blog Outlines**—using trusted local notes instead of generic AI guesses.
 
 > **Disclaimer:** This is an independent educational prototype created for learning and portfolio demonstration. It is **not** affiliated with, sponsored by, or endorsed by Speediance.

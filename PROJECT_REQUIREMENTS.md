@@ -1,4 +1,4 @@
-# Project Requirements — Speediance AI Content Creator (Educational Prototype)
+# Project Requirements — Speediance AI Content Creator
 
 > **Disclaimer:** This project is an independent educational prototype created for Module 2 (Project 2). It is not affiliated with, sponsored by, or endorsed by Speediance. All brand and product details are summarized from publicly available sources for educational demonstration only.
 
@@ -20,7 +20,7 @@
 
 ## 2. Scope
 
-### Must Have (2-Hour MVP Core)
+### Must Have
 - [ ] **Dual Knowledge Bases:** Separate `knowledge_base/primary/` (brand, product specs, audience, safety rules) and `knowledge_base/secondary/` (market trends, pain points, competitor analysis) Markdown files with cited public sources.
 - [ ] **Markdown Ingestion:** Python parser (`document_processor.py` & `knowledge_base.py`) that reads, cleans, and structures both knowledge bases.
 - [ ] **LLM API Integration:** Secure API connection (`llm_integration.py`) using environment variables (`.env` excluded from Git) with error handling.
@@ -29,12 +29,12 @@
 - [ ] **Uniqueness Evidence:** Side-by-side comparison (`examples/uniqueness_comparison.md`) contrasting our system's output against generic ChatGPT.
 - [ ] **Specs, Agent Config & Kanban:** Root `PROJECT_REQUIREMENTS.md`, `config/vscode_agent.json`, `README.md`, and 3 Trello full-board screenshots.
 
-### Should Have (Post-MVP Polish)
+### Should Have 
 - [ ] **Automated Content Brief Step:** Intermediate `Brief` stage generating a 5-bullet structured content brief before drafting the final asset.
 - [ ] **Unit Tests:** Basic `pytest` coverage for Markdown parsing and knowledge base separation.
 - [ ] **Timestamped Output Archive:** Automatic Markdown export of approved drafts into an `outputs/` directory.
 
-### Could Have (Optional Stretch Goals)
+### Could Have 
 - [ ] **Multi-Format Export:** Exporting drafts into JSON or HTML newsletter templates.
 - [ ] **Vector Store / Full RAG:** Embedding-based semantic retrieval over a larger research corpus *(explicitly optional per Project 2 brief; deferred until file-based context works end-to-end)*.
 
@@ -119,7 +119,7 @@
 
 ## 8. Change Log
 
-| Date | Requirement / Decision Changed | Why It Changed | Approved By |
-| :--- | :--- | :--- | :--- |
-| 2026-12-03 | Confirmed vector databases, embeddings, and full RAG as `Out of Scope` / `Could Have` stretch only. | Project 2 brief specifies Markdown ingestion and prompt context as the MVP baseline; avoiding RAG prevents blocking the 2-hour core build. | Team / Solo Lead |
-| 2026-12-03 | Scoped MVP to 3 prompt templates (`Social Post`, `Customer Email`, `Blog Outline`) and 1 target persona (busy professionals). | Focusing on one well-defined audience produces sharper uniqueness differentiation against generic ChatGPT than broad fitness messaging. | Team / Solo Lead |
+| Date | Requirement / Decision Changed | Why It Changed |
+| :--- | :--- | :--- |
+| 2026-12-03 | Confirmed vector databases, embeddings, and full RAG as `Out of Scope` / `Could Have` stretch only. | Project 2 brief specifies Markdown ingestion and prompt context as the MVP baseline; avoiding RAG prevents blocking the 2-hour core build. | 
+| 2026-12-03 | Scoped MVP to 3 prompt templates (`Social Post`, `Customer Email`, `Blog Outline`) and 1 target persona (busy professionals). | Focusing on one well-defined audience produces sharper uniqueness differentiation against generic ChatGPT than broad fitness messaging. | 
