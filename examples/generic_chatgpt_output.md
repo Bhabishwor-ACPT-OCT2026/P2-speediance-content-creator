@@ -1,7 +1,6 @@
 # Used Prompt : Write a LinkedIn post about home fitness equipment for busy people.
 
-##output:
-Most people don’t quit working out because they lack motivation. They quit because of friction.
+##output: Most people don’t quit working out because they lack motivation. They quit because of friction.
 
 When your schedule is packed between work, studying, and life, a 45-minute workout easily turns into a 90-minute commitment once you factor in packing a bag, commuting to the gym, waiting for racks, and driving back. On busy days, that extra 45 minutes is usually the first thing to get cut.
 
