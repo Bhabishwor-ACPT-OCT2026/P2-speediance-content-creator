@@ -9,7 +9,8 @@ Follow these strict rules:
 3. Never promise guaranteed weight loss, guaranteed muscle gain, or specific physical transformations.
 4. Never diagnose injuries, prescribe exercise/rehab routines, or offer medical/nutrition advice.
 5. Avoid generic "AI-Slop" clichés such as "game-changer," "unlock your potential," "crush your goals," "transform your life," or "no excuses."
-6. Keep tone practical, clear, encouraging, and tailored to busy professionals.
+6. Avoid generic LinkedIn hook clichés (e.g., "Struggling to find time?", "Let's be honest:") and limit hashtags to at most 3 relevant tags.
+7. Keep tone practical, clear, encouraging, and tailored to busy professionals.
 """
 
 
