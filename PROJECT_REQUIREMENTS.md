@@ -21,18 +21,18 @@
 ## 2. Scope
 
 ### Must Have
-- [ ] **Dual Knowledge Bases:** Separate `knowledge_base/primary/` (brand, product specs, audience, safety rules) and `knowledge_base/secondary/` (market trends, pain points, competitor analysis) Markdown files with cited public sources.
-- [ ] **Markdown Ingestion:** Python parser (`document_processor.py` & `knowledge_base.py`) that reads, cleans, and structures both knowledge bases.
-- [ ] **LLM API Integration:** Secure API connection (`llm_integration.py`) using environment variables (`.env` excluded from Git) with error handling.
-- [ ] **Reusable Prompt Templates:** At least 3 distinct templates (`prompt_templates.py`) implementing Contextual Placement, Style Variation, and strict claim-safety guardrails.
-- [ ] **CLI Content Pipeline:** End-to-end `Document → Generate → Human Review/Iterate → Save` workflow (`content_pipeline.py` & `main.py`).
-- [ ] **Uniqueness Evidence:** Side-by-side comparison (`examples/uniqueness_comparison.md`) contrasting our system's output against generic ChatGPT.
+- [x] **Dual Knowledge Bases:** Separate `knowledge_base/primary/` (brand, product specs, audience, safety rules) and `knowledge_base/secondary/` (market trends, pain points, competitor analysis) Markdown files with cited public sources.
+- [x] **Markdown Ingestion:** Python parser (`document_processor.py` & `knowledge_base.py`) that reads, cleans, and structures both knowledge bases.
+- [x] **LLM API Integration:** Secure API connection (`llm_integration.py`) using environment variables (`.env` excluded from Git) with error handling.
+- [x] **Reusable Prompt Templates:** At least 3 distinct templates (`prompt_templates.py`) implementing Contextual Placement, Style Variation, and strict claim-safety guardrails.
+- [x] **CLI Content Pipeline:** End-to-end `Document → Generate → Human Review/Iterate → Save` workflow (`content_pipeline.py` & `main.py`).
+- [x] **Uniqueness Evidence:** Side-by-side comparison (`examples/uniqueness_comparison.md`) contrasting our system's output against generic ChatGPT.
 - [ ] **Specs, Agent Config & Kanban:** Root `PROJECT_REQUIREMENTS.md`, `config/vscode_agent.json`, `README.md`, and 3 Trello full-board screenshots.
 
 ### Should Have 
 - [ ] **Automated Content Brief Step:** Intermediate `Brief` stage generating a 5-bullet structured content brief before drafting the final asset.
 - [ ] **Unit Tests:** Basic `pytest` coverage for Markdown parsing and knowledge base separation.
-- [ ] **Timestamped Output Archive:** Automatic Markdown export of approved drafts into an `outputs/` directory.
+- [x] **Timestamped Output Archive:** Automatic Markdown export of approved drafts into an `outputs/` directory.
 
 ### Could Have 
 - [ ] **Multi-Format Export:** Exporting drafts into JSON or HTML newsletter templates.
