@@ -1,6 +1,6 @@
 # Project Requirements — Speediance AI Content Creator
 
-> **Disclaimer:** This project is an independent educational prototype created for Module 2 (Project 2). It is not affiliated with, sponsored by, or endorsed by Speediance. All brand and product details are summarized from publicly available sources for educational demonstration only.
+> **Disclaimer:** This project is an independent educational prototype created for Project 2. It is not affiliated with, sponsored by, or endorsed by Speediance. All brand and product details are summarized from publicly available sources for educational demonstration only.
 
 ---
 
@@ -57,7 +57,7 @@
 | **FR-005** | **Reusable Prompt Engineering Templates:** Provide reusable prompt builders for at least 3 content formats (`Social Post`, `Customer Email`, `Blog Outline`). | Given primary context, secondary context, and a user topic, when a template function is called, then it returns a structured prompt enforcing Speediance voice, industry relevance, and negative constraints against AI clichés and guaranteed physical outcomes. | `FR-005: Prompt Templates` |
 | **FR-006** | **CLI Pipeline & Human-in-the-Loop Review:** Execute the end-to-end generation workflow with human approval or feedback iteration. | Given a selected template and topic in `main.py`, when the user runs the CLI, then the system generates a draft, displays it for review, allows one feedback-driven revision pass, and saves the approved output to `outputs/`. | `FR-006: CLI Pipeline` |
 | **FR-007** | **Uniqueness & Differentiation Evidence:** Compare system output against generic ChatGPT output on the exact same topic. | Given identical topic inputs, `examples/uniqueness_comparison.md` documents both outputs side-by-side and highlights concrete differences in product specificity, audience alignment, and claim safety. | `FR-007: Uniqueness Comparison` |
-| **FR-008** | **Documentation & VSCode Agent Configuration:** Document setup instructions, non-affiliation disclaimers, and AI coding-agent configuration. | Repository includes a complete `README.md`, `.env.example`, `.gitignore`, and `config/vscode_agent.json` explaining how the VSCode agent is configured and governed. | `FR-008: Docs & Agent Config` |
+| **FR-008** | **Documentation & VSCode Agent Configuration:** Document setup instructions, non-affiliation disclaimers, and AI coding-agent configuration. | Repository includes a complete `README.md`, `.env.example`, `.gitignore`, and `config/vscode_agent.json` explaining how the VSCode agent is configured and governed | `FR-008: Docs & Agent Config` |
 
 ---
 
@@ -73,7 +73,7 @@
 ## 5. Kanban / Project Management
 
 - **Board Name:** `Project 2 - Speediance AI content creator`
-- **Board Link:** `[https://trello.com/invite/b/6b11a3c9606b1b627edf2c6c/ATTIe7c91d4b0d31db1325d308c4c7ba6edeE5ECCC30/project-2-speediance-ai-content-creator]`
+- **Board Link:** `https://trello.com/invite/b/6b11a3c9606b1b627edf2c6c/ATTIe7c91d4b0d31db1325d308c4c7ba6edeE5ECCC30/project-2-speediance-ai-content-creator`
 - **Workflow Columns:** `Backlog(to do)` → `Doing (WIP: 2)` → `Review` → `Done`
 - **WIP Limit:** Maximum **2 cards** in `In Progress` at any time to enforce small-batch execution.
 - **Definition of Done (Pinned on `Done` list):**
@@ -121,5 +121,5 @@
 
 | Date | Requirement / Decision Changed | Why It Changed |
 | :--- | :--- | :--- |
-| 2026-12-03 | Confirmed vector databases, embeddings, and full RAG as `Out of Scope` / `Could Have` stretch only. | Project 2 brief specifies Markdown ingestion and prompt context as the MVP baseline; avoiding RAG prevents blocking the 2-hour core build. | 
+| 2026-12-03 | Confirmed vector databases, embeddings, and full RAG as `Out of Scope` / `Could Have` stretch only. | Project 2 brief specifies Markdown ingestion and prompt context as the MVP baseline; avoiding RAG prevents blocking the MVP core build. | 
 | 2026-12-03 | Scoped MVP to 3 prompt templates (`Social Post`, `Customer Email`, `Blog Outline`) and 1 target persona (busy professionals). | Focusing on one well-defined audience produces sharper uniqueness differentiation against generic ChatGPT than broad fitness messaging. | 
