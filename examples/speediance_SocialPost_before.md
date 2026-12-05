@@ -1,6 +1,7 @@
 # used prompt: Staying consistent with strength training at home for busy professionals
 
-## output of Speediance content creator:  
+## BEFORE implementing 5 rules in system prompt. 
+## output of Speediance content creator :  
 Balancing a demanding work schedule with a consistent fitness routine can be challenging. Many busy professionals find that commuting to a gym eats up valuable time, and the crowded environment can be discouraging. 
 
 For those looking to integrate strength training into their busy lives, home fitness solutions are increasingly appealing. Compact equipment designed for small spaces allows you to work out without the hassle of travel. Plus, structured and guided workouts can help maintain motivation, ensuring you stay on track even when life gets hectic.
