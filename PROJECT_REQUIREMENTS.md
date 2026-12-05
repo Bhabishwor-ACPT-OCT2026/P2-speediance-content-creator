@@ -113,9 +113,11 @@
 | **1** | **Core Ingestion & LLM Client (`Step 3`)** | *"Build `src/document_processor.py` to strip HTML from parsed Markdown cleanly, `src/knowledge_base.py` to load primary and secondary folders with `=== SOURCE: ===` headers, and `src/llm_integration.py` using `python-dotenv` and `gpt-4o-mini` with error handling."* | Verified UTF-8 reading and whitespace collapsing; updated `.env` after catching a `401 AuthenticationError` from the placeholder key and confirmed `API OK` via `python -m src.llm_integration`. |
 | **2** | **Prompt Templates & CLI Loop (`Step 4`)** | *"Create `src/prompt_templates.py` with a reusable system prompt enforcing `content_rules.md` plus templates for Social Post, Customer Email, and Blog Outline, and wire a `[A]pprove / [R]evise / [Q]uit` CLI in `src/main.py`."* | Tested end-to-end with `python -m src.main`; verified human revision loop (`[R]`) passes reviewer feedback back to the LLM and saves approved Markdown files into `outputs/`. |
 | **3** | **Iterative Prompt Refinement (`Step 5`)** | *"Compare generic ChatGPT output vs. our Speediance CLI output on staying consistent with strength training at home for busy professionals, and tighten `BASE_SYSTEM_PROMPT` to remove generic LinkedIn hook clichés."* | Reviewed side-by-side output in `examples/uniqueness_comparison.md`; added explicit negative constraints banning rhetorical hook clichés and capping hashtags at 3. |
+| **4** | **2026-12-05** | **Instructor Review + VSCode Agent** | **Eliminate AI Stylistic Tells (`Step 5b`)** | *"Updated `BASE_SYSTEM_PROMPT` and all 3 template builders in `src/prompt_templates.py` to ban three-part phrasing, filler transitions, modal hedging (`can/could/may`), generic closings, and passive voice."* | **Yes** | Replaced earlier `"can support / may help"` hedging with direct active-voice product facts while keeping no-medical-claim rules intact; re-ran CLI and verified zero `can/could/may` or tricolon patterns in `examples/`. |
 
 
 ---
+
 
 ## 8. Change Log
 
