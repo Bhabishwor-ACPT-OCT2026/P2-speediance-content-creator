@@ -72,7 +72,7 @@
 
 ## 5. Kanban / Project Management
 
-- **Board Name:** `Project 2 - Speediance AI content creator`
+- **Board Name:** AC PT OCT 2026 `Project 2 - Speediance AI content creator`
 - **Board Link:** `https://trello.com/invite/b/6b11a3c9606b1b627edf2c6c/ATTIe7c91d4b0d31db1325d308c4c7ba6edeE5ECCC30/project-2-speediance-ai-content-creator`
 - **Workflow Columns:** `Backlog(to do)` → `Doing (WIP: 2)` → `Review` → `Done`
 - **WIP Limit:** Maximum **2 cards** in `In Progress` at any time to enforce small-batch execution.
