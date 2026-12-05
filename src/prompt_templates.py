@@ -40,18 +40,18 @@ def social_post_template(primary_ctx: str, secondary_ctx: str, topic: str) -> tu
     )
     return BASE_SYSTEM_PROMPT, user_prompt
 
-
 def customer_email_template(primary_ctx: str, secondary_ctx: str, topic: str) -> tuple[str, str]:
-    """Build a crisp, active-voice customer email addressing apartment space and commute friction."""
+    """Build a crisp, active-voice customer email with a greeting, body, and sign-off."""
     context = _format_context_block(primary_ctx, secondary_ctx)
     user_prompt = (
         f"{context}\n\n"
         "Task: Write a clear, direct customer email for busy professionals evaluating home strength training.\n"
         f"Topic: {topic.strip()}\n"
         "Format & Style Requirements:\n"
-        "- Include a specific, non-clickbait Subject line.\n"
+        "- Start with a specific, non-clickbait Subject line.\n"
+        "- Include a short greeting (e.g., 'Hi [Name],') and end with a simple sign-off (e.g., 'Best regards,').\n"
         "- Address apartment space limits or gym-commute friction directly without filler openings.\n"
-        "- Use active voice and concrete product mechanics (digital resistance, compact footprint) instead of 'can/could/may' hedging.\n"
+        "- Use active voice and concrete product mechanics (digital resistance, compact footprint) without 'can/could/may' or buzzwords like 'innovative'.\n"
         "- Avoid three-part phrasing and end with a concrete, low-pressure next step."
     )
     return BASE_SYSTEM_PROMPT, user_prompt
