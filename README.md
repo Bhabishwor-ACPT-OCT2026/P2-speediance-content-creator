@@ -1,66 +1,99 @@
 # Speediance AI Content Creator
-A simple Python command-line tool that writes brand-aligned fitness content—**Social Posts**, **Customer Emails**, and **Blog Outlines**—using trusted local notes instead of generic AI guesses.
 
-> **Disclaimer:** This is an independent educational prototype created for learning and portfolio demonstration. It is **not** affiliated with, sponsored by, or endorsed by Speediance.
+A Python command-line content pipeline powered by the OpenAI API (`gpt-4o-mini`) that drafts brand-aligned, proof-driven fitness content—**Social Posts**, **Customer Emails**, and **Blog Outlines**—using structured local Markdown knowledge bases instead of generic zero-shot prompts.
 
+> **Disclaimer:** This project is an independent educational prototype created for learning and portfolio demonstration using Speediance Gym Monster 2 as a case study. It is **not** affiliated with, sponsored by, or endorsed by Speediance.
 
-### Why Speediance?
-Most AI writing tools sound generic when asked to write about fitness—they fall back on cheesy clichés ("transform your body!") or make up product features. Speediance (a compact, all-in-one digital home gym) is an ideal real-world test case for fixing this because:
-- **Specific hardware details matter:** Speediance uses digital resistance in a foldable, apartment-friendly footprint rather than bulky iron weights. Generic prompts miss these practical details.
-- **Safety and honesty matter:** Fitness content must avoid false promises (like guaranteed weight loss) and medical advice. This project tests how well strict rules keep AI writing accurate, realistic, and responsible.
+---
 
-### What This Project Does
-This Python command-line tool generates tailored marketing drafts without sounding like generic AI. It works in four simple steps:
-1. **Reads Trusted Notes First:** Before writing, the tool loads two folders of local Markdown notes: one covering Speediance product facts and safety rules, and another covering real customer challenges (like busy schedules and small apartments).
-2. **Follows Strict Writing Rules:** It combines those notes with built-in writing guidelines that ban fitness clichés, enforce a helpful tone, and include an educational non-affiliation disclaimer.
-3. **Keeps a Human in Control:** After drafting content in the terminal, the tool asks you to **`[A]` Approve & Save**, **`[R]` Request Changes** with your own feedback, or **`[Q]` Quit**. Nothing is saved without your review.
-4. **Proves the Difference:** Includes a side-by-side comparison (`examples/uniqueness_comparison.md`) showing how this system produces sharper, safer, and more relevant content than a standard ChatGPT prompt.
+## Why Speediance Gym Monster 2?
 
+Connected home strength training is an ideal stress test for domain-grounded AI content generation:
 
+- **Concrete Hardware & Lifestyle Nuance:** The Speediance Gym Monster 2 combines dual 800W direct-drive motors (up to `100 kg` digital resistance in `0.5 kg` increments), a freestanding `0.25 m²` folded footprint, `40–60 dB` acoustics, `Smart Spotter` safety, `Bluetooth Ring 3.0`, and zero mandatory monthly subscriptions. Generic zero-shot prompts routinely miss these specifics, hallucinate features, or default to brand-impersonating ad copy.
+- **High-Stakes Guardrails:** Fitness marketing frequently drifts into exaggerated transformations, medical advice, or repetitive AI clichés. Grounding generation in explicit governance rules tests how reliably an LLM pipeline enforces active voice, honest limitations, free-vs.-optional transparency, and non-affiliation boundaries.
+
+---
+
+## How the Pipeline Works
+
+1. **Dual Knowledge Base Ingestion (`src/document_processor.py`, `src/knowledge_base.py`):**
+   - **Primary Knowledge Base (`knowledge_base/primary/`):** Verified Gym Monster 2 specifications, real buyer ICPs (Time-Starved Professionals and Subscription-Averse Tech Lifters), and strict content governance rules.
+   - **Secondary Research Layer (`knowledge_base/secondary/`):** Real customer pain points, head-to-head comparisons against traditional commercial gyms and competitors (Tonal 2, OxeFit XS1, traditional racks), and behavioral motivation levers (activation energy, decision fatigue, instant PR/wattage feedback).
+2. **Template-Driven Style & Safety Enforcement (`src/prompt_templates.py`):**
+   - Combines a centralized `BASE_SYSTEM_PROMPT` with dedicated builders for **Social Posts**, **Customer Emails**, and **Blog Outlines**.
+   - Enforces active voice, zero modal hedging (`can`/`could`/`may`/`might`), no three-part lists (tricolons), zero filler openers, no AI-slop clichés, transparent separation of free lifetime features vs. optional upgrades (`Wellness+`, `Speediance Care`), and a mandatory non-affiliation disclaimer.
+3. **Human-in-the-Loop CLI Review (`src/content_pipeline.py`, `src/main.py`):**
+   - Displays every generated draft in the terminal and requires explicit human action: **`[A]` Approve & Save**, **`[R]` Revise with feedback**, or **`[Q]` Quit**. Approved drafts export cleanly to `outputs/`.
+4. **Controlled Benchmarking (`examples/comparison.md`):**
+   - Evaluates pipeline outputs side-by-side against generic zero-shot baselines (including equal-context v2 tests across Social Posts, Customer Emails, and Blog Outlines) with exact sentence-level proofs and candid audits of multi-turn prompt drift.
+
+---
 
 ## Folder Structure
 
+```text
 P2-speediance-content-creator/
 ├── config/
 │   └── vscode_agent.json            # Safety rules and coding guidelines for AI assistants
 ├── examples/
-│   ├── generic_chatgpt_output.md    # Standard ChatGPT output (for comparison)
-│   ├── speediance_system_output.md  # Output generated by this tool
-│   └── uniqueness_comparison.md     # Side-by-side quality & safety evaluation
+│   └── comparison.md                # Side-by-side generic vs. Speediance benchmarks & audits
 ├── knowledge_base/
-│   ├── primary/                     # Speediance product notes, target audience & content rules
-│   └── secondary/                   # Home-fitness trends, pain points & competitor notes
-├── outputs/                         # Folder where your approved Markdown drafts are saved
+│   ├── primary/
+│   │   ├── brand_and_products.md    # Verified Gym Monster 2 specs, USPs & safety suite
+│   │   ├── target_audience.md       # Buyer ICPs, decision window & search intent
+│   │   └── content_rules.md         # Brand safety, accuracy & writing style rules
+│   └── secondary/
+│       ├── customer_pain_points.md  # Commute, renter, solo-lifting & subscription friction
+│       ├── competitor_analysis.md   # Commercial gym & smart-gym competitor comparisons
+│       └── home_fitness_trends.md   # Behavioral motivation levers & market trends
+├── outputs/                         # Approved Markdown drafts saved from the CLI
 ├── src/
-│   ├── document_processor.py        # Reads and cleans text from Markdown files
-│   ├── knowledge_base.py            # Loads primary and secondary note folders
-│   ├── llm_integration.py           # Connects safely to the OpenAI API
-│   ├── prompt_templates.py          # Writing rules and templates for posts, emails & blogs
-│   ├── content_pipeline.py          # Connects notes, templates, revisions & file saving
-│   └── main.py                      # Runs the interactive terminal menu
-├── .env.example                     # Example setup file for your API key
-├── PROJECT_REQUIREMENTS.md          # Project scope, rubric checklist & prompt log
-└── requirements.txt                 # List of required Python packages
+│   ├── document_processor.py        # Reads and cleans UTF-8 Markdown files
+│   ├── knowledge_base.py            # Loads primary and secondary knowledge folders separately
+│   ├── llm_integration.py           # Handles OpenAI API calls and error handling
+│   ├── prompt_templates.py          # System prompt, format templates & revision builder
+│   ├── content_pipeline.py          # Orchestrates context injection, revisions & saving
+│   └── main.py                      # Interactive terminal menu
+├── tests/
+│   ├── __init__.py                  # Package marker for pytest discovery
+│   └── test_kb.py                   # Unit tests for Markdown cleaning & KB separation
+├── .env.example                     # Template for OPENAI_API_KEY configuration
+├── PROJECT_REQUIREMENTS.md          # Project scope, rubric checklist & prompt iteration log
+├── README.md                        # Project overview and usage guide
+└── requirements.txt                 # Python dependencies
+```
 
+---
 
+## Quick Start
 
+### 1. Setup Environment
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-# again about Speediance AI content creator
-An automated, brand-aligned content generation CLI prototype built with Python and the OpenAI API (`gpt-4o-mini`). Rather than relying on generic zero-shot prompts, the pipeline injects dual Markdown knowledge bases—primary brand/product rules and secondary home-fitness market research—into structured prompt templates with a human-in-the-loop approval step.
+Copy `.env.example` to `.env` and add your OpenAI API key:
+```text
+OPENAI_API_KEY=your_api_key_here
+```
 
+### 2. Run the Content Creator CLI
+```powershell
+python -m src.main
+```
+Select **`1` (Social Post)**, **`2` (Customer Email)**, or **`3` (Blog Outline)**, enter your topic, and review the draft using `[A]`, `[R]`, or `[Q]`.
 
-# Why I choose Speediance?
-Connected home strength training serves as an ideal stress test for domain-grounded AI content generation:
-- **Hardware & Lifestyle Nuance:** Systems like the Speediance Gym Monster combine electromagnetic digital resistance (with modes such as Standard, Chain, Eccentric, and Constant) and a compact foldable footprint (0.25–0.84 m²) with everyday apartment and schedule constraints. Generic zero-shot prompts miss these specifics or invent inaccurate features.
-- **High-Stakes Guardrails:** Fitness marketing frequently drifts into exaggerated transformations ("lose 10 kg fast") or unintended medical advice. Grounding generation in explicit rules tests how reliably an LLM pipeline enforces measured, realistic (non-promissory) language and non-affiliation boundaries.
+### 3. Run Unit Tests
+Verify Markdown cleaning and dual knowledge-base loading locally without spending API credits:
+```powershell
+pytest -v
+```
 
-# What is special about this project?
-Instead of relying on generic prompts that produce repetitive "AI-Slop," this Python CLI prototype implements a **Dual-Knowledge-Base Content Pipeline**:
+---
 
-1. **Dual Knowledge Base Ingestion:** Separates **Primary Context** (Speediance positioning, busy-professional persona, strict safety/tone rules) from **Secondary Research** (home-fitness trends, gym-commute friction, competitor trade-offs), injecting each source with explicit provenance tags (`=== SOURCE: ... ===`).
-
-2. **Template-Driven Style & Safety Enforcement:** Combines a centralized system prompt with three specialized builders (`Social Post`, `Customer Email`, and `Blog Outline`) to ban generic fitness clichés and enforce non-medical, measured claims.
-
-3. **Human-in-the-Loop CLI Review:** Generates drafts interactively in the terminal and requires explicit user approval (`[A]pprove & Save`) or a single feedback refinement pass (`[R]evise`) before exporting Markdown to `outputs/`.
-
-4. **Controlled Uniqueness Proof:** Benchmarks pipeline outputs side-by-side against a raw ChatGPT prompt (`examples/uniqueness_comparison.md`) across audience fit, product specificity, pain-point relevance, tone, and claim safety.
+## Documentation & Evaluation
+- **`examples/comparison.md`:** Full side-by-side comparison tables contrasting generic AI outputs against Speediance AI drafts across governance, formatting, spec precision, and style compliance.
+- **`PROJECT_REQUIREMENTS.md`:** MoSCoW scope, rubric alignment, Kanban progress milestones, and iterative prompt-engineering notes.
