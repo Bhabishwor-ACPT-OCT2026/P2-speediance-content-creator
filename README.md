@@ -1,6 +1,6 @@
 # Speediance AI Content Creator
 
-A Python command-line content pipeline powered by the OpenAI API (`gpt-4o-mini`) that drafts brand-aligned, proof-driven fitness content—**Social Posts**, **Customer Emails**, and **Blog Outlines**—using structured local Markdown knowledge bases instead of generic zero-shot prompts.
+A Python command-line content pipeline powered by the OpenAI API (`gpt-4o-mini`) that drafts brand-aligned, proof-driven fitness content—**Social Posts**, **Customer Emails**, and **Blog Outlines**—using structured local Markdown knowledge bases instead of generic structured, role-based equal-context prompts.
 
 > **Disclaimer:** This project is an independent educational prototype created for learning and portfolio demonstration using Speediance Gym Monster 2 as a case study. It is **not** affiliated with, sponsored by, or endorsed by Speediance.
 
@@ -26,7 +26,7 @@ Connected home strength training is an ideal stress test for domain-grounded AI 
 3. **Human-in-the-Loop CLI Review (`src/content_pipeline.py`, `src/main.py`):**
    - Displays every generated draft in the terminal and requires explicit human action: **`[A]` Approve & Save**, **`[R]` Revise with feedback**, or **`[Q]` Quit**. Approved drafts export cleanly to `outputs/`.
 4. **Controlled Benchmarking (`examples/comparison.md`):**
-   - Evaluates pipeline outputs side-by-side against generic zero-shot baselines (including equal-context v2 tests across Social Posts, Customer Emails, and Blog Outlines) with exact sentence-level proofs and candid audits of multi-turn prompt drift.
+   - Evaluates pipeline outputs side-by-side against generic structured, role-based equal-context prompts baselines (including equal-context v3 tests across Social Posts, Customer Emails, and Blog Outlines) with exact sentence-level proofs and candid audits of multi-turn prompt drift.
 
 ---
 
