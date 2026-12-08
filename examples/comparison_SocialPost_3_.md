@@ -1,4 +1,4 @@
-# Uniqueness & Governance Benchmark: Speediance AI Pipeline vs. Generic AI
+# Speediance AI Pipeline vs. Generic AI
 
 ## 1. Benchmark Methodology & Test Setup
 
@@ -22,7 +22,7 @@ Instruction: Write directly in Speediance's confident, proof-driven brand voice�
 ## 2. Side-by-Side Outputs
 
 ### Left: Structured Gemini Hydrogen 4 Output (`generic_SMPost_3_.md`)
-> ### Option 1: Instagram & Facebook (Carousel / Feed Post)
+> ### Instagram & Facebook (Carousel / Feed Post)
 > *Best paired with a dark, moody 10:00 PM apartment workout photo or a 4-slide visual breakdown.*
 >
 > **Caption:**  
@@ -43,9 +43,6 @@ Instruction: Write directly in Speediance's confident, proof-driven brand voice�
 > `#Speediance #GymMonster2 #OwnYourProgress #LateNightLifting #ApartmentGym #SmartHomeGym #StrengthTraining #RenterFriendly #HomeWorkout`
 >
 > ---
->
-> ### Option 2: LinkedIn (Founder / Late-Working Professional Angle)
-> *(Followed by a second ~220-word numbered spec list post and 7 additional hashtags.)*
 
 ### Right: Speediance AI Pipeline Output (`speediance_SMPost_3_.md`)
 > Lifting at 10 PM in your apartment doesn’t mean disturbing the peace or skipping your heavy sets. The Speediance Gym Monster 2 folds to a mere 0.25 m² and operates at a whisper-quiet 40–60 dB, ensuring you can train without waking anyone up.
@@ -65,7 +62,7 @@ Instruction: Write directly in Speediance's confident, proof-driven brand voice�
 | **Output Discipline & Format Control** | Over-generates **two long posts** (~440 words total: Instagram/Facebook + LinkedIn), adding creative-direction notes, bolded spec bullets, numbered lists, and 7–9 hashtags per post. | Outputs **one tight, publish-ready 4-paragraph post** (~140 words) with zero emojis, zero hashtag clutter, and zero extra variants to trim manually. | **Template Governance:** `social_post_template()` enforces exact deliverable boundaries on every run rather than producing multi-option AI bloat. |
 | **Primary KB Product Specificity** | Captures `40–60 dB`, `0.25 m²`, `220 lbs (100 kg)`, `Smart Spotter`, `1,000+ movements`, and `500+ classes`, plus `"Dual 800W direct-drive PMSM motors"` and `"Patented Smart Spotter."` | Highlights **`0.5 kg` increments with the `Bluetooth Ring 3.0`** alongside `0.25 m²`, `40–60 dB`, `Smart Spotter Mode`, `1,000+` movements, `500` coach-led classes, and zero mandatory subscription. | **Tactile Precision:** Pulls mid-set usability details (`Bluetooth Ring 3.0` + `0.5 kg` micro-adjustments) that Gemini omitted despite having the same source text. |
 | **Secondary Research Synthesis** | Frames late-night schedule friction, neighbor acoustics, and rental wall-drilling restrictions accurately, but structures the body as a spec sheet. | Connects the free workout library directly to a behavioral motivation lever (**"eliminate decision fatigue"**) and ties `Smart Spotter` to lifting solo **"without fear."** | **Dual-KB Synthesis:** Blends hardware specifications (`primary/`) with customer motivation psychology (`secondary/`) in natural narrative prose. |
-| **Style & Anti-AI-Slop Hygiene** | Relies on classic AI structural patterns: three-part lists (*"drilling into rental walls, dedicating an entire spare room, and risking loud iron-plate noise"*), bolded bullet lists, `"can"` hedging (*"so you can push safely"*), and heavy hashtag blocks. | **Zero three-part lists**, zero bulleted spec walls, zero hashtag spam, and concise active phrasing throughout. *(3 minor rule slips documented in Section 5.)* | **Voice Control:** Reads like a human-written brand post instead of an unedited AI social media generator. |
+| **Style & Anti-AI-Slop Hygiene** | Relies on classic AI structural patterns: three-part lists (*"drilling into rental walls, dedicating an entire spare room, and risking loud iron-plate noise"*), bolded bullet lists, `"can"` hedging (*"so you can push safely"*), and heavy hashtag blocks. | **Zero three-part lists**, zero bulleted spec walls, zero hashtag spam, and concise active phrasing throughout. *( though 3 minor rule slips documented in Section 5.)* | **Voice Control:** Reads like a human-written brand post instead of an unedited AI social media generator. |
 | **Brand Voice & Call to Action** | Explicitly inserts `"Own Your Progress, Own Your Care"` and `"essential home gym capability with exceptional value,"` ending Option 1 with `"Tap the link in bio."` | Publish-ready Speediance brand voice with zero internal prototype disclaimers and one concrete, spec-anchored next step (*"Check out the compact dimensions"*). | **Repeatable Brand Interface:** Delivers consistent, publish-ready copy without requiring a marketer to paste a full marketing plan into every chat session. |
 
 ---
